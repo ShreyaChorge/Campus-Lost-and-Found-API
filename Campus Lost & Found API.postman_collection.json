@@ -1,0 +1,1404 @@
+{
+  "info": {
+    "_postman_id": "f0479a99-7290-4b6c-89df-472635d384ce",
+    "name": "Campus Lost & Found API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60689041",
+    "_collection_link": "https://go.postman.co/collection/60689041-f0479a99-7290-4b6c-89df-472635d384ce?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "New Request",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": [
+        {
+          "name": "New Request",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": null,
+          "cookie": [],
+          "body": ""
+        }
+      ]
+    },
+    {
+      "name": "http://localhost:8080/api/items",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test(\"Response status code is 403\", function () {",
+              "    pm.expect(pm.response.code).to.eql(403);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response time is less than 200ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(200);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response content type is text/html\", function () {",
+              "    pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html');",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response contains the message 'Authentication required'\", function () {",
+              "    const responseBody = pm.response.text();",
+              "    pm.expect(responseBody).to.include(\"Authentication required\");",
+              "});",
+              "",
+              "",
+              "pm.test(\"Ensure the response includes a redirect URL to the login page\", function () {",
+              "    const responseBody = pm.response.text();",
+              "    pm.expect(responseBody).to.include(\"/login?from=%2Fproducts\");",
+              "});",
+              "",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": false,
+        "followRedirects": true,
+        "maxResponseSize": 52428800,
+        "protocolVersion": "auto",
+        "strictSSL": false
+      },
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "shreya@example.com",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{auth_password_0ys6}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"itemName\": \"\",\r\n    \"description\": \"Test item\",\r\n    \"category\": \"\",\r\n    \"location\": \"College Library\",\r\n    \"contactDetails\": \"9876543210\",\r\n    \"status\": \"LOST\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/items",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "items"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8080/api/admin/students",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test(\"Response status code is 403\", function () {",
+              "    pm.expect(pm.response.code).to.eql(403);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response time is less than 200ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(200);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response content type is text/html\", function () {",
+              "    pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html');",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response contains the message 'Authentication required'\", function () {",
+              "    const responseBody = pm.response.text();",
+              "    pm.expect(responseBody).to.include(\"Authentication required\");",
+              "});",
+              "",
+              "",
+              "pm.test(\"Ensure the response includes a redirect URL to the login page\", function () {",
+              "    const responseBody = pm.response.text();",
+              "    pm.expect(responseBody).to.include(\"/login?from=%2Fproducts\");",
+              "});",
+              "",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": false,
+        "followRedirects": true,
+        "maxResponseSize": 52428800,
+        "protocolVersion": "auto",
+        "strictSSL": false
+      },
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "shreya@example.com",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{auth_password_0ys6}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/admin/students",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "admin",
+            "students"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8080/api/admin/items",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test(\"Response status code is 403\", function () {",
+              "    pm.expect(pm.response.code).to.eql(403);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response time is less than 200ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(200);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response content type is text/html\", function () {",
+              "    pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html');",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response contains the message 'Authentication required'\", function () {",
+              "    const responseBody = pm.response.text();",
+              "    pm.expect(responseBody).to.include(\"Authentication required\");",
+              "});",
+              "",
+              "",
+              "pm.test(\"Ensure the response includes a redirect URL to the login page\", function () {",
+              "    const responseBody = pm.response.text();",
+              "    pm.expect(responseBody).to.include(\"/login?from=%2Fproducts\");",
+              "});",
+              "",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": false,
+        "followRedirects": true,
+        "maxResponseSize": 52428800,
+        "protocolVersion": "auto",
+        "strictSSL": false
+      },
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "admin@campus.com",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{auth_password_01r6}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/admin/items",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "admin",
+            "items"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8080/api/auth/register",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test(\"Response status code is 403\", function () {",
+              "    pm.expect(pm.response.code).to.eql(403);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response time is less than 200ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(200);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response content type is text/html\", function () {",
+              "    pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html');",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response contains the message 'Authentication required'\", function () {",
+              "    const responseBody = pm.response.text();",
+              "    pm.expect(responseBody).to.include(\"Authentication required\");",
+              "});",
+              "",
+              "",
+              "pm.test(\"Ensure the response includes a redirect URL to the login page\", function () {",
+              "    const responseBody = pm.response.text();",
+              "    pm.expect(responseBody).to.include(\"/login?from=%2Fproducts\");",
+              "});",
+              "",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": false,
+        "followRedirects": true,
+        "maxResponseSize": 52428800,
+        "protocolVersion": "auto",
+        "strictSSL": false
+      },
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Shreya\",\r\n    \"email\": \"shreya@example.com\",\r\n    \"password\": \"Shreya@123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/auth/register",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8080/api/items/my-items",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test(\"Response status code is 403\", function () {",
+              "    pm.expect(pm.response.code).to.eql(403);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response time is less than 200ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(200);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response content type is text/html\", function () {",
+              "    pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html');",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response contains the message 'Authentication required'\", function () {",
+              "    const responseBody = pm.response.text();",
+              "    pm.expect(responseBody).to.include(\"Authentication required\");",
+              "});",
+              "",
+              "",
+              "pm.test(\"Ensure the response includes a redirect URL to the login page\", function () {",
+              "    const responseBody = pm.response.text();",
+              "    pm.expect(responseBody).to.include(\"/login?from=%2Fproducts\");",
+              "});",
+              "",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": false,
+        "followRedirects": true,
+        "maxResponseSize": 52428800,
+        "protocolVersion": "auto",
+        "strictSSL": false
+      },
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "rahul@example.com",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{auth_password_041a}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"itemName\": \"College Notebook\",\r\n    \"description\": \"Testing unauthorized update\",\r\n    \"category\": \"Stationery\",\r\n    \"location\": \"Classroom 203\",\r\n    \"contactDetails\": \"9876543210\",\r\n    \"status\": \"LOST\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/items/my-items",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "items",
+            "my-items"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8080/api/items",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test(\"Response status code is 403\", function () {",
+              "    pm.expect(pm.response.code).to.eql(403);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response time is less than 200ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(200);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response content type is text/html\", function () {",
+              "    pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html');",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response contains the message 'Authentication required'\", function () {",
+              "    const responseBody = pm.response.text();",
+              "    pm.expect(responseBody).to.include(\"Authentication required\");",
+              "});",
+              "",
+              "",
+              "pm.test(\"Ensure the response includes a redirect URL to the login page\", function () {",
+              "    const responseBody = pm.response.text();",
+              "    pm.expect(responseBody).to.include(\"/login?from=%2Fproducts\");",
+              "});",
+              "",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": false,
+        "followRedirects": true,
+        "maxResponseSize": 52428800,
+        "protocolVersion": "auto",
+        "strictSSL": false
+      },
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "shreya@example.com",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{auth_password_0ys6}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"itemName\": \"College Notebook\",\r\n    \"description\": \"Blue notebook lost in classroom\",\r\n    \"category\": \"Stationery\",\r\n    \"location\": \"Classroom 203\",\r\n    \"contactDetails\": \"9876543210\",\r\n    \"status\": \"LOST\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/items",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "items"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8080/api/items/3",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test(\"Response status code is 403\", function () {",
+              "    pm.expect(pm.response.code).to.eql(403);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response time is less than 200ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(200);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response content type is text/html\", function () {",
+              "    pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html');",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response contains the message 'Authentication required'\", function () {",
+              "    const responseBody = pm.response.text();",
+              "    pm.expect(responseBody).to.include(\"Authentication required\");",
+              "});",
+              "",
+              "",
+              "pm.test(\"Ensure the response includes a redirect URL to the login page\", function () {",
+              "    const responseBody = pm.response.text();",
+              "    pm.expect(responseBody).to.include(\"/login?from=%2Fproducts\");",
+              "});",
+              "",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": false,
+        "followRedirects": true,
+        "maxResponseSize": 52428800,
+        "protocolVersion": "auto",
+        "strictSSL": false
+      },
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"itemName\": \"Blue Water Bottle\",\r\n    \"description\": \"Blue Milton bottle found near classroom\",\r\n    \"category\": \"Personal Item\",\r\n    \"location\": \"College Classroom\",\r\n    \"contactDetails\": \"9876543212\",\r\n    \"status\": \"FOUND\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/items/3",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "items",
+            "3"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8080/api/items/3",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test(\"Response status code is 403\", function () {",
+              "    pm.expect(pm.response.code).to.eql(403);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response time is less than 200ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(200);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response content type is text/html\", function () {",
+              "    pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html');",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response contains the message 'Authentication required'\", function () {",
+              "    const responseBody = pm.response.text();",
+              "    pm.expect(responseBody).to.include(\"Authentication required\");",
+              "});",
+              "",
+              "",
+              "pm.test(\"Ensure the response includes a redirect URL to the login page\", function () {",
+              "    const responseBody = pm.response.text();",
+              "    pm.expect(responseBody).to.include(\"/login?from=%2Fproducts\");",
+              "});",
+              "",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": false,
+        "followRedirects": true,
+        "maxResponseSize": 52428800,
+        "protocolVersion": "auto",
+        "strictSSL": false
+      },
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"itemName\": \"Water Bottle\",\r\n    \"description\": \"Blue Milton water bottle\",\r\n    \"category\": \"Personal Item\",\r\n    \"location\": \"College Classroom\",\r\n    \"contactDetails\": \"9876543212\",\r\n    \"status\": \"LOST\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/items/3",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "items",
+            "3"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8080/api/admin/dashboard",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test(\"Response status code is 403\", function () {",
+              "    pm.expect(pm.response.code).to.eql(403);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response time is less than 200ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(200);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response content type is text/html\", function () {",
+              "    pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html');",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response contains the message 'Authentication required'\", function () {",
+              "    const responseBody = pm.response.text();",
+              "    pm.expect(responseBody).to.include(\"Authentication required\");",
+              "});",
+              "",
+              "",
+              "pm.test(\"Ensure the response includes a redirect URL to the login page\", function () {",
+              "    const responseBody = pm.response.text();",
+              "    pm.expect(responseBody).to.include(\"/login?from=%2Fproducts\");",
+              "});",
+              "",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": false,
+        "followRedirects": true,
+        "maxResponseSize": 52428800,
+        "protocolVersion": "auto",
+        "strictSSL": false
+      },
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "admin@campus.com",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{auth_password_01r6}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"System Admin\",\r\n    \"email\": \"admin@campus.com\",\r\n    \"password\": \"Admin@123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/admin/dashboard",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "admin",
+            "dashboard"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8080/api/items/search",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test(\"Response status code is 403\", function () {",
+              "    pm.expect(pm.response.code).to.eql(403);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response time is less than 200ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(200);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response content type is text/html\", function () {",
+              "    pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html');",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response contains the message 'Authentication required'\", function () {",
+              "    const responseBody = pm.response.text();",
+              "    pm.expect(responseBody).to.include(\"Authentication required\");",
+              "});",
+              "",
+              "",
+              "pm.test(\"Ensure the response includes a redirect URL to the login page\", function () {",
+              "    const responseBody = pm.response.text();",
+              "    pm.expect(responseBody).to.include(\"/login?from=%2Fproducts\");",
+              "});",
+              "",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": false,
+        "followRedirects": true,
+        "maxResponseSize": 52428800,
+        "protocolVersion": "auto",
+        "strictSSL": false
+      },
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"itemName\": \"Blue Water Bottle\",\r\n    \"description\": \"Blue Milton bottle found near classroom\",\r\n    \"category\": \"Personal Item\",\r\n    \"location\": \"College Classroom\",\r\n    \"contactDetails\": \"9876543212\",\r\n    \"status\": \"FOUND\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/items/search?name=College",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "items",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "College"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8080/api/items/status/LOST",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test(\"Response status code is 403\", function () {",
+              "    pm.expect(pm.response.code).to.eql(403);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response time is less than 200ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(200);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response content type is text/html\", function () {",
+              "    pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html');",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response contains the message 'Authentication required'\", function () {",
+              "    const responseBody = pm.response.text();",
+              "    pm.expect(responseBody).to.include(\"Authentication required\");",
+              "});",
+              "",
+              "",
+              "pm.test(\"Ensure the response includes a redirect URL to the login page\", function () {",
+              "    const responseBody = pm.response.text();",
+              "    pm.expect(responseBody).to.include(\"/login?from=%2Fproducts\");",
+              "});",
+              "",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": false,
+        "followRedirects": true,
+        "maxResponseSize": 52428800,
+        "protocolVersion": "auto",
+        "strictSSL": false
+      },
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"itemName\": \"Blue Water Bottle\",\r\n    \"description\": \"Blue Milton bottle found near classroom\",\r\n    \"category\": \"Personal Item\",\r\n    \"location\": \"College Classroom\",\r\n    \"contactDetails\": \"9876543212\",\r\n    \"status\": \"FOUND\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/items/status/LOST",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "items",
+            "status",
+            "LOST"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8080/api/items/location",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test(\"Response status code is 403\", function () {",
+              "    pm.expect(pm.response.code).to.eql(403);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response time is less than 200ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(200);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response content type is text/html\", function () {",
+              "    pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html');",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response contains the message 'Authentication required'\", function () {",
+              "    const responseBody = pm.response.text();",
+              "    pm.expect(responseBody).to.include(\"Authentication required\");",
+              "});",
+              "",
+              "",
+              "pm.test(\"Ensure the response includes a redirect URL to the login page\", function () {",
+              "    const responseBody = pm.response.text();",
+              "    pm.expect(responseBody).to.include(\"/login?from=%2Fproducts\");",
+              "});",
+              "",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": false,
+        "followRedirects": true,
+        "maxResponseSize": 52428800,
+        "protocolVersion": "auto",
+        "strictSSL": false
+      },
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"itemName\": \"Blue Water Bottle\",\r\n    \"description\": \"Blue Milton bottle found near classroom\",\r\n    \"category\": \"Personal Item\",\r\n    \"location\": \"College Classroom\",\r\n    \"contactDetails\": \"9876543212\",\r\n    \"status\": \"FOUND\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/items/location?location=Library",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "items",
+            "location"
+          ],
+          "query": [
+            {
+              "key": "location",
+              "value": "Library"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8080/api/items/3/status",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test(\"Response status code is 403\", function () {",
+              "    pm.expect(pm.response.code).to.eql(403);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response time is less than 200ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(200);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response content type is text/html\", function () {",
+              "    pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html');",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response contains the message 'Authentication required'\", function () {",
+              "    const responseBody = pm.response.text();",
+              "    pm.expect(responseBody).to.include(\"Authentication required\");",
+              "});",
+              "",
+              "",
+              "pm.test(\"Ensure the response includes a redirect URL to the login page\", function () {",
+              "    const responseBody = pm.response.text();",
+              "    pm.expect(responseBody).to.include(\"/login?from=%2Fproducts\");",
+              "});",
+              "",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": false,
+        "followRedirects": true,
+        "maxResponseSize": 52428800,
+        "protocolVersion": "auto",
+        "strictSSL": false
+      },
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"itemName\": \"Blue Water Bottle\",\r\n    \"description\": \"Blue Milton bottle found near classroom\",\r\n    \"category\": \"Personal Item\",\r\n    \"location\": \"College Classroom\",\r\n    \"contactDetails\": \"9876543212\",\r\n    \"status\": \"FOUND\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/items/3/status?status=LOST",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "items",
+            "3",
+            "status"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "LOST"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8080/api/items/3",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test(\"Response status code is 403\", function () {",
+              "    pm.expect(pm.response.code).to.eql(403);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response time is less than 200ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(200);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response content type is text/html\", function () {",
+              "    pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html');",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response contains the message 'Authentication required'\", function () {",
+              "    const responseBody = pm.response.text();",
+              "    pm.expect(responseBody).to.include(\"Authentication required\");",
+              "});",
+              "",
+              "",
+              "pm.test(\"Ensure the response includes a redirect URL to the login page\", function () {",
+              "    const responseBody = pm.response.text();",
+              "    pm.expect(responseBody).to.include(\"/login?from=%2Fproducts\");",
+              "});",
+              "",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": false,
+        "followRedirects": true,
+        "maxResponseSize": 52428800,
+        "protocolVersion": "auto",
+        "strictSSL": false
+      },
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"itemName\": \"Blue Water Bottle\",\r\n    \"description\": \"Blue Milton bottle found near classroom\",\r\n    \"category\": \"Personal Item\",\r\n    \"location\": \"College Classroom\",\r\n    \"contactDetails\": \"9876543212\",\r\n    \"status\": \"FOUND\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/items/3",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "items",
+            "3"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8080/api/admin/items/1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test(\"Response status code is 403\", function () {",
+              "    pm.expect(pm.response.code).to.eql(403);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response time is less than 200ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(200);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response content type is text/html\", function () {",
+              "    pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html');",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response contains the message 'Authentication required'\", function () {",
+              "    const responseBody = pm.response.text();",
+              "    pm.expect(responseBody).to.include(\"Authentication required\");",
+              "});",
+              "",
+              "",
+              "pm.test(\"Ensure the response includes a redirect URL to the login page\", function () {",
+              "    const responseBody = pm.response.text();",
+              "    pm.expect(responseBody).to.include(\"/login?from=%2Fproducts\");",
+              "});",
+              "",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": false,
+        "followRedirects": true,
+        "maxResponseSize": 52428800,
+        "protocolVersion": "auto",
+        "strictSSL": false
+      },
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "admin@campus.com",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{auth_password_01r6}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"System Admin\",\r\n    \"email\": \"admin@campus.com\",\r\n    \"password\": \"Admin@123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/admin/items/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "admin",
+            "items",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8080/api/items/3",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test(\"Response status code is 403\", function () {",
+              "    pm.expect(pm.response.code).to.eql(403);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response time is less than 200ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(200);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response content type is text/html\", function () {",
+              "    pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html');",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response contains the message 'Authentication required'\", function () {",
+              "    const responseBody = pm.response.text();",
+              "    pm.expect(responseBody).to.include(\"Authentication required\");",
+              "});",
+              "",
+              "",
+              "pm.test(\"Ensure the response includes a redirect URL to the login page\", function () {",
+              "    const responseBody = pm.response.text();",
+              "    pm.expect(responseBody).to.include(\"/login?from=%2Fproducts\");",
+              "});",
+              "",
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": false,
+        "followRedirects": true,
+        "maxResponseSize": 52428800,
+        "protocolVersion": "auto",
+        "strictSSL": false
+      },
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"itemName\": \"Blue Water Bottle\",\r\n    \"description\": \"Blue Milton bottle found near classroom\",\r\n    \"category\": \"Personal Item\",\r\n    \"location\": \"College Classroom\",\r\n    \"contactDetails\": \"9876543212\",\r\n    \"status\": \"FOUND\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/items/3",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "items",
+            "3"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "auth_password_0ys6",
+      "secret": true
+    },
+    {
+      "key": "auth_password_01r6",
+      "secret": true
+    },
+    {
+      "key": "auth_password_041a",
+      "secret": true
+    }
+  ]
+}
